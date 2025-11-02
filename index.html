@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shark Shoals - Официальный сайт стримерши</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #F1BA22;
+            --accent-dark: #d4a51e;
+            --accent-light: #f8d675;
+            --dark: #1a1a2e;
+            --dark-secondary: #16213e;
+            --light: #F1F1F1;
+            --transition: all 0.3s ease;
+            --gradient: linear-gradient(135deg, var(--accent), var(--accent-light));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        /* Анимированный фон с пузырьками */
+        .bubbles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background-color: rgba(241, 186, 34, 0.1);
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-1000px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Шапка сайта */
+        header {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--accent);
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            color: var(--accent);
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(15deg);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(241, 186, 34, 0.3);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+            transition: var(--transition);
+            padding: 0.5rem;
+            border-radius: 5px;
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--accent);
+            background-color: rgba(241, 186, 34, 0.1);
+        }
+
+        /* Главная секция */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-secondary) 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(241, 186, 34, 0.5);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .stream-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(241, 186, 34, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--accent);
+            animation: pulse 2s infinite;
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(241, 186, 34, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(241, 186, 34, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(241, 186, 34, 0);
+            }
+        }
+
+        .live-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--dark);
+            box-shadow: 0 4px 15px rgba(241, 186, 34, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(241, 186, 34, 0.5);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--light);
+            border: 1px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(241, 186, 34, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(241, 186, 34, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(241, 186, 34, 0.2);
+        }
+
+        /* Секции */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .about-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            background: rgba(241, 186, 34, 0.05);
+            transition: var(--transition);
+            border: 1px solid rgba(241, 186, 34, 0.1);
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+            background: rgba(241, 186, 34, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .about-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(241, 186, 34, 0.2), transparent);
+            z-index: 1;
+        }
+
+        /* Расписание */
+        .schedule-container {
+            background-color: rgba(22, 33, 62, 0.7);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(241, 186, 34, 0.1);
+        }
+
+        .schedule-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+
+        .schedule-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .day {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 5px;
+            background-color: rgba(241, 186, 34, 0.1);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(241, 186, 34, 0.1);
+        }
+
+        .day.active {
+            background: var(--gradient);
+            color: var(--dark);
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(241, 186, 34, 0.3);
+        }
+
+        .day:hover:not(.active) {
+            background-color: rgba(241, 186, 34, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .schedule-events {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .event {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: rgba(241, 241, 241, 0.05);
+            border-radius: 5px;
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .event:hover {
+            background-color: rgba(241, 241, 241, 0.1);
+            transform: translateX(5px);
+        }
+
+        .event-time {
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .event-game {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .event-type {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .type-game {
+            background-color: rgba(86, 98, 246, 0.2);
+            color: #5662f6;
+        }
+
+        .type-chat {
+            background-color: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        .type-collab {
+            background-color: rgba(236, 72, 153, 0.2);
+            color: #ec4899;
+        }
+
+        /* Галерея */
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            background-color: transparent;
+            border: 1px solid var(--accent);
+            color: var(--light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--gradient);
+            color: var(--dark);
+            box-shadow: 0 4px 10px rgba(241, 186, 34, 0.3);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            height: 250px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Поддержка */
+        .support-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .support-card {
+            background-color: rgba(22, 33, 62, 0.7);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            border: 1px solid rgba(241, 186, 34, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .support-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .support-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .support-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .support-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .support-card:hover .support-icon {
+            transform: scale(1.1);
+        }
+
+        .support-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .support-card p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .donators-list {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        /* Контакты */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background-color: rgba(22, 33, 62, 0.7);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(241, 186, 34, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: rgba(241, 241, 241, 0.1);
+            border: 1px solid rgba(241, 241, 241, 0.2);
+            border-radius: 5px;
+            color: var(--light);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(241, 186, 34, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.8rem 1.5rem;
+            background-color: rgba(241, 186, 34, 0.1);
+            border-radius: 5px;
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid rgba(241, 186, 34, 0.1);
+        }
+
+        .social-link:hover {
+            background: var(--gradient);
+            color: var(--dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(241, 186, 34, 0.3);
+        }
+
+        /* Трекер акулы */
+        .shark-tracker {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            z-index: 100;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .shark {
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: swim 5s infinite ease-in-out;
+            box-shadow: 0 0 20px rgba(241, 186, 34, 0.5);
+            transition: var(--transition);
+        }
+
+        .shark:hover {
+            transform: scale(1.1);
+            animation-play-state: paused;
+        }
+
+        .shark::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: -10px;
+            width: 20px;
+            height: 10px;
+            background: var(--gradient);
+            clip-path: polygon(100% 0, 0 50%, 100% 100%);
+        }
+
+        .shark::after {
+            content: '';
+            position: absolute;
+            bottom: 15px;
+            right: -10px;
+            width: 20px;
+            height: 10px;
+            background: var(--gradient);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+
+        .shark i {
+            color: var(--dark);
+            font-size: 1.5rem;
+        }
+
+        @keyframes swim {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .shark-status {
+            position: absolute;
+            bottom: 100%;
+            right: 0;
+            background-color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+            pointer-events: none;
+            border: 1px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .shark-tracker:hover .shark-status {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Футер */
+        footer {
+            background: linear-gradient(to top, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.7));
+            padding: 3rem 2rem 1rem;
+            border-top: 2px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(241, 241, 241, 0.1);
+        }
+
+        .wave-divider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .wave-divider svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 30px;
+        }
+
+        .wave-divider .shape-fill {
+            fill: var(--accent);
+        }
+
+        /* Стили для улучшенных донатеров */
+        .donators-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .donator-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 1rem;
+            background: linear-gradient(135deg, rgba(241, 186, 34, 0.1), rgba(241, 186, 34, 0.05));
+            border-radius: 10px;
+            border: 1px solid rgba(241, 186, 34, 0.2);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .donator-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(241, 186, 34, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .donator-card:hover::before {
+            left: 100%;
+        }
+
+        .donator-card:hover {
+            transform: translateX(-2px);
+            box-shadow: 0 5px 15px rgba(241, 186, 34, 0.2);
+            border-color: var(--accent);
+        }
+
+        .donator-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .donator-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-weight: bold;
+        }
+
+        .donator-name {
+            font-weight: 500;
+        }
+
+        .donator-amount {
+            font-weight: bold;
+            color: var(--accent);
+            background-color: rgba(241, 186, 34, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .donator-time {
+            font-size: 0.8rem;
+            color: rgba(241, 241, 241, 0.7);
+            margin-top: 3px;
+        }
+
+        /* Стили для модального окна с документами */
+        .docs-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .docs-modal-content {
+            background-color: var(--dark);
+            border-radius: 10px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .docs-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(241, 241, 241, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .docs-header h3 {
+            color: var(--accent);
+            margin: 0;
+        }
+
+        .docs-tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(241, 241, 241, 0.1);
+            overflow-x: auto;
+        }
+
+        .docs-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .docs-tab::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .docs-tab.active {
+            color: var(--accent);
+        }
+
+        .docs-tab.active::after {
+            width: 100%;
+        }
+
+        .docs-tab:hover:not(.active) {
+            background-color: rgba(241, 186, 34, 0.05);
+        }
+
+        .docs-content {
+            padding: 1.5rem;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .docs-section {
+            display: none;
+        }
+
+        .docs-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .docs-section h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .docs-section p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .docs-section ul {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .docs-section li {
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        /* Стили для кнопки добавления в календарь */
+        .calendar-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calendar-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        .calendar-btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+
+        /* Стили для модального окна интеграции с календарем */
+        .calendar-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .calendar-modal-content {
+            background-color: var(--dark);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent);
+            position: relative;
+            text-align: center;
+        }
+
+        .calendar-modal h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .calendar-modal p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .calendar-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .calendar-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem;
+            background-color: rgba(241, 241, 241, 0.05);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calendar-option:hover {
+            background-color: rgba(241, 241, 241, 0.1);
+        }
+
+        .calendar-option input {
+            margin: 0;
+        }
+
+        .calendar-modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background-color: var(--dark);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: var(--light);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+            background-color: rgba(241, 186, 34, 0.1);
+        }
+
+        .modal h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .modal p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* Улучшенное модальное окно для галереи */
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .gallery-modal-content {
+            background-color: var(--dark);
+            border-radius: 10px;
+            max-width: 90%;
+            max-height: 90%;
+            width: auto;
+            height: auto;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .gallery-modal-header {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(241, 241, 241, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gallery-modal-body {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: auto;
+            flex-grow: 1;
+        }
+
+        .gallery-modal-image {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .gallery-modal-info {
+            margin-top: 1rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        .gallery-modal-title {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .gallery-modal-nav {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .gallery-nav-btn {
+            background: var(--gradient);
+            color: var(--dark);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+
+        .gallery-nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(241, 186, 34, 0.3);
+        }
+
+        .gallery-nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .schedule-days {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--dark);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                z-index: 999;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .mobile-menu-btn.active i::before {
+                content: "\f00d";
+            }
+            
+            .schedule-days {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .event {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .schedule-nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .about-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .schedule-days {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .gallery-modal-content {
+                max-width: 95%;
+                max-height: 95%;
+            }
+        }
+
+        /* Стили для AOS анимаций */
+        [data-aos] {
+            transition-duration: 0.8s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Анимированный фон с пузырьками -->
+    <div class="bubbles" id="bubbles"></div>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="header-container">
+            <div class="logo" id="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-fish"></i>
+                </div>
+                <div class="logo-text">Shark Shoals</div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#schedule">Расписание</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#support">Поддержка</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главная секция -->
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <h1>Добро пожаловать в Shark Shoals!</h1>
+            <p>Стримы, игры, общение и многое другое. Присоединяйтесь к нашему сообществу и погрузитесь в мир развлечений!</p>
+            
+            <div class="stream-status" id="streamStatus">
+                <div class="live-dot"></div>
+                <span id="streamText">Сейчас в эфире: Just Chatting</span>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="https://www.twitch.tv/sharkshoals" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-twitch"></i> Смотреть на Twitch
+                </a>
+                <a href="https://www.youtube.com/@SharkShoals" target="_blank" class="btn btn-secondary">
+                    <i class="fab fa-youtube"></i> Смотреть на YouTube
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section id="about">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Обо мне</h2>
+        </div>
+        <div class="about-content">
+            <div class="about-text" data-aos="fade-right">
+                <p>Меня зовут Шоалс. Когда-то я была увлеченным космо-океанологом, отмечающим свой день рождения 12 марта. Мой рост — 159 см, а возраст — 28 лет.</p>
+                <p>Мой мир рухнул (или, скорее, закрутился) на Абисс-7, где я столкнулась с древним артефактом — «Циклональ». Теперь я заложница "Круговорота Косяков" — места, где законы физики так же переменчивы, как морское течение..</p>
+                <p>👓 Очки — единственное, что остается неизменным в этом хаосе. Они помогают мне сфокусироваться и не потерять себя среди бесконечных космических течений.
+                Я здесь, чтобы документировать свою жизнь в этом водовороте. Моя миссия продолжается: найти логику в косяках и выход из этого круга. Присоединяйтесь к моему дрейфу!</p>
+                
+                <div class="about-stats">
+                    <div class="stat" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="stat-number">700K+</div>
+                        <div class="stat-label">Подписчиков</div>
+                    </div>
+                    <div class="stat" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Стримов</div>
+                    </div>
+                    <div class="stat" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Года онлайн</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image" data-aos="fade-left" data-aos-delay="200">
+                <!-- Здесь будет изображение стримерши -->
+                <div style="width:100%; height:400px; background-image: url('https://i.postimg.cc/pXFshHKk/20251102-075020.jpg'); background-size: cover;  background-repeat:no-repeat; background-position: center center;display:flex; align-items:center; justify-content:center; color:var(--accent);">
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Расписание -->
+    <section id="schedule">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Расписание стримов</h2>
+        </div>
+        <div class="schedule-container" data-aos="fade-up">
+            <div class="schedule-nav">
+                <button class="btn btn-secondary" id="prevWeek">
+                    <i class="fas fa-chevron-left"></i> Предыдущая неделя
+                </button>
+                <h3 id="currentWeek">16 - 22 октября</h3>
+                <button class="btn btn-secondary" id="nextWeek">
+                    Следующая неделя <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="schedule-days">
+                <div class="day active" data-day="monday">Понедельник</div>
+                <div class="day" data-day="tuesday">Вторник</div>
+                <div class="day" data-day="wednesday">Среда</div>
+                <div class="day" data-day="thursday">Четверг</div>
+                <div class="day" data-day="friday">Пятница</div>
+                <div class="day" data-day="saturday">Суббота</div>
+                <div class="day" data-day="sunday">Воскресенье</div>
+            </div>
+            
+            <div class="schedule-events" id="scheduleEvents">
+                <!-- Расписание будет заполняться динамически -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Галерея</h2>
+        </div>
+        
+        <div class="gallery-filters" data-aos="fade-up">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="fanart">Фан-арт</button>
+            <button class="filter-btn" data-filter="official">Официальные арты</button>
+            <button class="filter-btn" data-filter="screenshots">Скриншоты</button>
+            <button class="filter-btn" data-filter="cosplay">Косплей</button>
+        </div>
+        
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Галерея будет заполняться динамически -->
+        </div>
+    </section>
+
+    <!-- Поддержка -->
+    <section id="support">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Поддержка</h2>
+        </div>
+        
+        <div class="support-options">
+            <div class="support-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="support-icon">
+                    <i class="fas fa-donate"></i>
+                </div>
+                <h3>Прямые донаты</h3>
+                <p>Поддержите мой контент напрямую через DonatePay или Boosty. Каждая копейка помогает развивать канал!</p>
+                <button class="btn btn-primary" id="donateBtn">Поддержать</button>
+            </div>
+            
+            <div class="support-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="support-icon">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <h3>Мерч</h3>
+                <p>Приобретите эксклюзивный мерч Shark Shoals - футболки, толстовки, стикеры и многое другое!</p>
+                <button class="btn btn-primary" id="merchBtn">В магазин</button>
+            </div>
+            
+            <div class="support-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="support-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Подписка</h3>
+                <p>Подпишитесь на мой канал на Twitch или YouTube, чтобы получить эксклюзивные бейджи, смайлики и доступ к закрытым стримам!</p>
+                <button class="btn btn-primary" id="subscribeBtn">Подписаться</button>
+            </div>
+        </div>
+        
+        <div class="donators-list" data-aos="fade-up">
+            <h3>Последние донатеры</h3>
+            <div class="donators-container" id="donatorsContainer">
+                <!-- Донатеры будут заполняться динамически -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Контакты</h2>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-form" data-aos="fade-right">
+                <h3>Форма обратной связи</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Тема</label>
+                        <input type="text" id="subject" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" class="form-control" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+                </form>
+            </div>
+            
+            <div data-aos="fade-left">
+                <h3>Социальные сети</h3>
+                <p>Следите за мной в социальных сетях, чтобы быть в курсе всех новостей и обновлений!</p>
+                
+                <div class="social-links">
+                    <a href="https://www.twitch.tv/sharkshoals" target="_blank" class="social-link">
+                        <i class="fab fa-twitch"></i> Twitch
+                    </a>
+                    <a href="https://www.youtube.com/@SharkShoals" target="_blank" class="social-link">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                    <a href="https://x.com/SharkShoals" target="_blank" class="social-link">
+                        <i class="fab fa-twitter"></i> Twitter
+                    </a>
+                    <a href="https://t.me/SharkShoals" target="_blank" class="social-link">
+                        <i class="fab fa-telegram"></i> Telegram 
+                    </a>
+                    <a href="https://www.instagram.com/SharkShoals/#" target="_blank" class="social-link">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                    <a href="https://www.tiktok.com/@SharkShoals" target="_blank" class="social-link">
+                        <i class="fab fa-tiktok"></i> TikTok
+                    </a>
+                    <a href="https://discord.gg/QKmzfxmqgF" target="_blank" class="social-link">
+                        <i class="fab fa-discord"></i> Discord
+                    </a>
+                    <a href="https://vk.com/sharkshoals?from=groups" target="_blank" class="social-link">
+                        <i class="fab fa-vk"></i> Vk
+                    </a>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <h3>Для деловых предложений</h3>
+                    <p>Email: <a href="mailto:SharkShoalt@gmail.com" style="color: var(--accent);">SharkShoalt@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Трекер акулы -->
+    <div class="shark-tracker">
+        <div class="shark">
+            <i class="fas fa-fish"></i>
+        </div>
+        <div class="shark-status">
+            <strong>Статус:</strong> <span id="sharkStatus">ONLINE</span><br>
+            <strong>Игра:</strong> <span id="sharkGame">Just Chatting</span>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <div class="wave-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+        
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Shark Shoals</h3>
+                <p>Стримерша, создающая уникальный контент для своей аудитории. Присоединяйтесь к нашему сообществу!</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Быстрые ссылки</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#schedule">Расписание</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#support">Поддержка</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Полезное</h3>
+                <ul class="footer-links">
+                    <li><a href="#" id="privacyPolicyLink">Политика конфиденциальности</a></li>
+                    <li><a href="#" id="termsOfUseLink">Условия использования</a></li>
+                    <li><a href="#" id="faqLink">Часто задаваемые вопросы</a></li>
+                    <li><a href="#" id="chatRulesLink">Правила чата</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Контакты</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:SharkShoalt@gmail.com">SharkShoalt@gmail.com</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Shark Shoals. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="donateModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeDonateModal">&times;</span>
+            <h3>Поддержать Shark Shoals</h3>
+            <p>Выберите платформу для доната:</p>
+            <div class="modal-buttons">
+                <a href="https://www.donationalerts.com/r/sharkshoals" target="_blank" class="btn btn-primary">Donationalerts</a>
+                <a href="https://donatepay.eu/don/SharkShoals" target="_blank" class="btn btn-secondary">DonatePay</a>
+                <a href="https://boosty.to/sharkshoals" target="_blank" class="btn btn-secondary">Boosty</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="merchModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeMerchModal">&times;</span>
+            <h3>Магазин мерча Shark Shoals</h3>
+            <p>К сожалению, магазин временно недоступен. Следите за обновлениями в социальных сетях!</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" id="closeMerchBtn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="subscribeModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeSubscribeModal">&times;</span>
+            <h3>Подписка на Shark Shoals</h3>
+            <p>Выберите платформу для подписки:</p>
+            <div class="modal-buttons">
+                <a href="https://www.twitch.tv/sharkshoals" target="_blank" class="btn btn-primary">Twitch</a>
+                <a href="https://www.youtube.com/@SharkShoals" target="_blank" class="btn btn-secondary">YouTube</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно интеграции с календарем -->
+    <div class="calendar-modal" id="calendarModal">
+        <div class="calendar-modal-content">
+            <span class="close-modal" id="closeCalendarModal">&times;</span>
+            <h3>Добавить в календарь</h3>
+            <p>Хотите ли вы синхронизировать Google Календарь с сайтом для автоматического добавления событий?</p>
+            <div class="calendar-options">
+                <label class="calendar-option">
+                    <input type="radio" name="calendarOption" value="sync" checked>
+                    <span>Да, синхронизировать с Google Календарем</span>
+                </label>
+                <label class="calendar-option">
+                    <input type="radio" name="calendarOption" value="single">
+                    <span>Нет, добавить только это событие</span>
+                </label>
+            </div>
+            <div class="calendar-modal-buttons">
+                <button class="btn btn-primary" id="confirmCalendarBtn">Подтвердить</button>
+                <button class="btn btn-secondary" id="cancelCalendarBtn">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно с документами -->
+    <div class="docs-modal" id="docsModal">
+        <div class="docs-modal-content">
+            <div class="docs-header">
+                <h3 id="docsModalTitle">Документы</h3>
+                <span class="close-modal" id="closeDocsModal">&times;</span>
+            </div>
+            <div class="docs-tabs">
+                <button class="docs-tab active" data-tab="privacy">Политика конфиденциальности</button>
+                <button class="docs-tab" data-tab="terms">Условия использования</button>
+                <button class="docs-tab" data-tab="faq">Часто задаваемые вопросы</button>
+                <button class="docs-tab" data-tab="chat">Правила чата</button>
+            </div>
+            <div class="docs-content">
+                <div class="docs-section active" id="privacySection">
+                    <h4>Политика конфиденциальности</h4>
+                    <p>Мы серьезно относимся к защите ваших персональных данных. Эта политика объясняет, какие данные мы собираем и как их используем.</p>
+                    
+                    <h5>Какие данные мы собираем</h5>
+                    <ul>
+                        <li>Информация, которую вы предоставляете при регистрации</li>
+                        <li>Данные о вашей активности на сайте</li>
+                        <li>Информация о ваших донатах и подписках</li>
+                        <li>Технические данные (IP-адрес, тип браузера)</li>
+                    </ul>
+                    
+                    <h5>Как мы используем ваши данные</h5>
+                    <ul>
+                        <li>Для предоставления услуг и улучшения качества контента</li>
+                        <li>Для связи с вами по важным вопросам</li>
+                        <li>Для анализа статистики и улучшения сайта</li>
+                        <li>Для обеспечения безопасности и предотвращения мошенничества</li>
+                    </ul>
+                    
+                    <p>Мы не передаем ваши данные третьим лицам без вашего согласия, за исключением случаев, предусмотренных законодательством.</p>
+                </div>
+                
+                <div class="docs-section" id="termsSection">
+                    <h4>Условия использования</h4>
+                    <p>Используя наш сайт, вы соглашаетесь с следующими условиями:</p>
+                    
+                    <h5>Общие положения</h5>
+                    <ul>
+                        <li>Вы обязуетесь использовать сайт в законных целях</li>
+                        <li>Запрещено распространять вредоносный контент</li>
+                        <li>Вы несете ответственность за сохранность своего аккаунта</li>
+                        <li>Мы оставляем за собой право изменять условия без предварительного уведомления</li>
+                    </ul>
+                    
+                    <h5>Интеллектуальная собственность</h5>
+                    <p>Все материалы на сайте, включая стримы, изображения и текст, являются интеллектуальной собственностью Shark Shoals и защищены авторским правом.</p>
+                    
+                    <h5>Ограничение ответственности</h5>
+                    <p>Мы не несем ответственности за любой ущерб, возникший в результате использования или невозможности использования сайта.</p>
+                </div>
+                
+                <div class="docs-section" id="faqSection">
+                    <h4>Часто задаваемые вопросы</h4>
+                    
+                    <h5>Как поддержать Shark Shoals?</h5>
+                    <p>Вы можете поддержать меня через донаты на Streamlabs или Boosty, подписаться на канал на Twitch или YouTube, или приобрести мерч в нашем магазине.</p>
+                    
+                    <h5>Где можно посмотреть расписание стримов?</h5>
+                    <p>Расписание доступно в соответствующем разделе на сайте. Вы также можете добавить события в свой календарь.</p>
+                    
+                    <h5>Как связаться со мной по вопросам сотрудничества?</h5>
+                    <p>Для деловых предложений используйте email: business@sharkshoals.com</p>
+                    
+                    <h5>Можно ли использовать ваш контент?</h5>
+                    <p>Использование контента возможно только с разрешения. Для получения разрешения свяжитесь с нами.</p>
+                </div>
+                
+                <div class="docs-section" id="chatSection">
+                    <h4>Правила чата</h4>
+                    <p>Для поддержания дружественной атмосферы в чате, пожалуйста, соблюдайте следующие правила:</p>
+                    
+                    <h5>Запрещено</h5>
+                    <ul>
+                        <li>Оскорбления, дискриминация и разжигание ненависти</li>
+                        <li>Спам и флуд</li>
+                        <li>Реклама без разрешения</li>
+                        <li>Распространение личной информации</li>
+                        <li>Обсуждение запрещенных тем</li>
+                    </ul>
+                    
+                    <h5>Рекомендуется</h5>
+                    <ul>
+                        <li>Быть вежливым и уважительным к другим</li>
+                        <li>Поддерживать конструктивные обсуждения</li>
+                        <li>Помогать новичкам</li>
+                        <li>Соблюдать тематику стрима</li>
+                    </ul>
+                    
+                    <p>Модераторы вправе выдавать предупреждения, тайм-ауты или баны за нарушение правил.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Улучшенное модальное окно для галереи -->
+    <div class="gallery-modal" id="galleryModal">
+        <div class="gallery-modal-content">
+            <div class="gallery-modal-header">
+                <h3 id="galleryModalTitle">Просмотр изображения</h3>
+                <span class="close-modal" id="closeGalleryModal">&times;</span>
+            </div>
+            <div class="gallery-modal-body">
+                <img id="galleryModalImage" class="gallery-modal-image" src="" alt="">
+                <div class="gallery-modal-info">
+                    <h4 id="galleryModalImageTitle" class="gallery-modal-title"></h4>
+                    <p id="galleryModalImageDate"></p>
+                    <p id="galleryModalImageCategory"></p>
+                </div>
+                <div class="gallery-modal-nav">
+                    <button class="gallery-nav-btn" id="prevImageBtn">
+                        <i class="fas fa-chevron-left"></i> Предыдущее
+                    </button>
+                    <button class="gallery-nav-btn" id="nextImageBtn">
+                        Следующее <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+    // Инициализация AOS
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+    });
+
+    // Данные для галереи с реальными изображениями
+    const galleryItems = [
+        { 
+            id: 1, 
+            category: 'fanart', 
+            title: 'Фан-арт от SharkFan', 
+            date: '12.10.2023', 
+            image: 'https://i.postimg.cc/9F80wDHS/IMG-20251102-203549-469.jpg'
+        },
+        { 
+            id: 2, 
+            category: 'official', 
+            title: 'Официальный арт', 
+            date: '10.10.2023', 
+            image: 'https://i.postimg.cc/MHn4s3Xy/IMG-20251102-203531-742.jpg'
+        },
+        { 
+            id: 3, 
+            category: 'screenshots', 
+            title: 'Скриншот с стрима', 
+            date: '08.10.2023', 
+            image: 'https://i.postimg.cc/7Z446D5b/IMG-20251102-203522-218.jpg'
+        },
+        { 
+            id: 4, 
+            category: 'cosplay', 
+            title: ' Shark Shoals', 
+            date: '05.10.2023', 
+            image: 'https://i.postimg.cc/3JHVj1YF/IMG-20251102-203527-109.jpg'
+        },
+        { 
+            id: 5, 
+            category: 'fanart', 
+            title: 'Фан-арт от OceanLover', 
+            date: '03.10.2023', 
+            image: 'https://i.postimg.cc/TYGN5PJb/IMG-20251102-203443-399.jpg'
+        },
+        { 
+            id: 6, 
+            category: 'official', 
+            title: 'Официальный арт', 
+            date: '01.10.2023', 
+            image: 'https://i.postimg.cc/8P5WYQpP/IMG-20251102-203515-642.jpg'
+        },
+        { 
+            id: 7, 
+            category: 'screenshots', 
+            title: 'Момент из Ocean', 
+            date: '28.09.2023', 
+            image: 'https://i.postimg.cc/4dfnhVnK/IMG-20251102-203613-961.jpg'
+        },
+        { 
+            id: 8, 
+            category: 'cosplay', 
+            title: 'Колаб', 
+            date: '25.09.2023', 
+            image: 'https://i.postimg.cc/269jbtP4/IMG-20251102-203604-898.jpg'
+        }
+    ];
+
+    // Данные для расписания
+    const scheduleData = {
+        monday: [
+            { time: '19:00 - 22:00', game: 'Valorant', type: 'game' },
+            { time: '22:00 - 23:00', game: 'Обсуждение стрима', type: 'chat' }
+        ],
+        tuesday: [
+            { time: '14:00 - 16:00', game: 'Just Chatting', type: 'chat' },
+            { time: '18:00 - 21:00', game: 'Minecraft', type: 'game' }
+        ],
+        wednesday: [
+            { time: '20:00 - 23:00', game: 'Стрим с гостями', type: 'collab' }
+        ],
+        thursday: [
+            { time: '17:00 - 20:00', game: 'Apex Legends', type: 'game' },
+            { time: '20:30 - 22:00', game: 'Общение с подписчиками', type: 'chat' }
+        ],
+        friday: [
+            { time: '19:00 - 22:00', game: 'Новая игра', type: 'game' }
+        ],
+        saturday: [
+            { time: '15:00 - 18:00', game: 'Just Chatting', type: 'chat' },
+            { time: '19:00 - 22:00', game: 'Стрим с сообществом', type: 'collab' }
+        ],
+        sunday: [
+            { time: '14:00 - 17:00', game: 'Ретро игры', type: 'game' },
+            { time: '18:00 - 20:00', game: 'Подведение итогов недели', type: 'chat' }
+        ]
+    };
+
+    // Данные для донатеров
+    const donatorsData = [
+        { name: 'SharkFan123', amount: 500, time: '2 часа назад', avatar: 'SF' },
+        { name: 'OceanLover', amount: 300, time: '5 часов назад', avatar: 'OL' },
+        { name: 'DeepDiver', amount: 1000, time: 'вчера', avatar: 'DD' },
+        { name: 'WaveRider', amount: 250, time: 'вчера', avatar: 'WR' },
+        { name: 'CoralQueen', amount: 750, time: '2 дня назад', avatar: 'CQ' },
+        { name: 'SeaExplorer', amount: 400, time: '3 дня назад', avatar: 'SE' },
+        { name: 'FinFriend', amount: 600, time: '3 дня назад', avatar: 'FF' }
+    ];
+
+    // Текущая неделя для расписания
+    let currentWeekOffset = 0;
+    
+    // Текущий индекс для галереи
+    let currentGalleryIndex = 0;
+    let currentGalleryFilter = 'all';
+
+    // Создание пузырьков для анимированного фона
+    function createBubbles() {
+        const bubblesContainer = document.getElementById('bubbles');
+        const bubbleCount = 20;
+        
+        for (let i = 0; i < bubbleCount; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            
+            // Случайный размер и позиция
+            const size = Math.random() * 60 + 20;
+            const left = Math.random() * 100;
+            const delay = Math.random() * 15;
+            const duration = Math.random() * 10 + 10;
+            
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${left}%`;
+            bubble.style.animationDelay = `${delay}s`;
+            bubble.style.animationDuration = `${duration}s`;
+            
+            bubblesContainer.appendChild(bubble);
+        }
+    }
+    
+    // Мобильное меню
+    function initMobileMenu() {
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.classList.toggle('active');
+        });
+        
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
+            });
+        });
+        
+        // Закрытие меню при клике вне его области
+        document.addEventListener('click', function(event) {
+            if (!navMenu.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
+            }
+        });
+    }
+    
+    // Плавная прокрутка к якорям
+    function initSmoothScroll() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    }
+    
+    // Функция для получения читаемого названия категории
+    function getCategoryName(category) {
+        const categoryNames = {
+            'fanart': 'Фан-арт',
+            'official': 'Официальные арты',
+            'screenshots': 'Скриншоты',
+            'cosplay': 'Косплей'
+        };
+        return categoryNames[category] || category;
+    }
+
+    // Функция для открытия модального окна с изображением
+    function openImageModal(index) {
+        const item = getFilteredGalleryItems()[index];
+        currentGalleryIndex = index;
+        
+        const galleryModal = document.getElementById('galleryModal');
+        const galleryModalImage = document.getElementById('galleryModalImage');
+        const galleryModalTitle = document.getElementById('galleryModalImageTitle');
+        const galleryModalDate = document.getElementById('galleryModalImageDate');
+        const galleryModalCategory = document.getElementById('galleryModalImageCategory');
+        const prevImageBtn = document.getElementById('prevImageBtn');
+        const nextImageBtn = document.getElementById('nextImageBtn');
+        
+        // Установка данных изображения
+        galleryModalImage.src = item.image;
+        galleryModalImage.alt = item.title;
+        galleryModalTitle.textContent = item.title;
+        galleryModalDate.textContent = `Добавлено: ${item.date}`;
+        galleryModalCategory.textContent = `Категория: ${getCategoryName(item.category)}`;
+        
+        // Обновление состояния кнопок навигации
+        const filteredItems = getFilteredGalleryItems();
+        prevImageBtn.disabled = index === 0;
+        nextImageBtn.disabled = index === filteredItems.length - 1;
+        
+        // Открытие модального окна
+        galleryModal.style.display = 'flex';
+        
+        // Обработчики для кнопок навигации
+        prevImageBtn.onclick = function() {
+            if (currentGalleryIndex > 0) {
+                openImageModal(currentGalleryIndex - 1);
+            }
+        };
+        
+        nextImageBtn.onclick = function() {
+            const filteredItems = getFilteredGalleryItems();
+            if (currentGalleryIndex < filteredItems.length - 1) {
+                openImageModal(currentGalleryIndex + 1);
+            }
+        };
+        
+        // Обработчик для клавиш клавиатуры
+        document.addEventListener('keydown', handleGalleryKeydown);
+    }
+    
+    // Функция для обработки нажатий клавиш в галерее
+    function handleGalleryKeydown(e) {
+        const galleryModal = document.getElementById('galleryModal');
+        if (galleryModal.style.display === 'flex') {
+            if (e.key === 'ArrowLeft') {
+                // Стрелка влево - предыдущее изображение
+                if (currentGalleryIndex > 0) {
+                    openImageModal(currentGalleryIndex - 1);
+                }
+            } else if (e.key === 'ArrowRight') {
+                // Стрелка вправо - следующее изображение
+                const filteredItems = getFilteredGalleryItems();
+                if (currentGalleryIndex < filteredItems.length - 1) {
+                    openImageModal(currentGalleryIndex + 1);
+                }
+            } else if (e.key === 'Escape') {
+                // Escape - закрыть модальное окно
+                closeGalleryModal();
+            }
+        }
+    }
+    
+    // Функция для получения отфильтрованных элементов галереи
+    function getFilteredGalleryItems() {
+        return currentGalleryFilter === 'all' 
+            ? galleryItems 
+            : galleryItems.filter(item => item.category === currentGalleryFilter);
+    }
+    
+    // Функция для закрытия модального окна галереи
+    function closeGalleryModal() {
+        const galleryModal = document.getElementById('galleryModal');
+        galleryModal.style.display = 'none';
+        document.removeEventListener('keydown', handleGalleryKeydown);
+    }
+
+    // Функция отрисовки галереи
+    function renderGallery(filter = 'all') {
+        const galleryGrid = document.getElementById('galleryGrid');
+        galleryGrid.innerHTML = '';
+        
+        currentGalleryFilter = filter;
+        const filteredItems = getFilteredGalleryItems();
+        
+        filteredItems.forEach((item, index) => {
+            const galleryItem = document.createElement('div');
+            galleryItem.className = 'gallery-item';
+            galleryItem.setAttribute('data-category', item.category);
+            
+            galleryItem.innerHTML = `
+                <img src="${item.image}" alt="${item.title}" loading="lazy">
+                <div class="gallery-overlay">
+                    <h3>${item.title}</h3>
+                    <p>Добавлено ${item.date}</p>
+                </div>
+            `;
+            
+            // Добавляем обработчик для открытия изображения в полном размере
+            galleryItem.addEventListener('click', function() {
+                openImageModal(index);
+            });
+            
+            galleryGrid.appendChild(galleryItem);
+        });
+    }
+    
+    // Инициализация галереи
+    function initGallery() {
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        
+        // Инициализация фильтров
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Убрать активный класс у всех кнопок
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Добавить активный класс к текущей кнопке
+                this.classList.add('active');
+                
+                // Применить фильтр
+                const filter = this.getAttribute('data-filter');
+                renderGallery(filter);
+            });
+        });
+        
+        // Обработчик для закрытия модального окна галереи
+        document.getElementById('closeGalleryModal').addEventListener('click', closeGalleryModal);
+        
+        // Закрытие модального окна галереи при клике вне его области
+        document.getElementById('galleryModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeGalleryModal();
+            }
+        });
+        
+        // Первоначальная отрисовка
+        renderGallery();
+    }
+    
+    // Инициализация расписания
+    function initSchedule() {
+        const days = document.querySelectorAll('.day');
+        const scheduleEvents = document.getElementById('scheduleEvents');
+        const prevWeekBtn = document.getElementById('prevWeek');
+        const nextWeekBtn = document.getElementById('nextWeek');
+        const currentWeekElement = document.getElementById('currentWeek');
+        
+        // Функция для отображения расписания на выбранный день
+        function showSchedule(day) {
+            // Обновляем активный день
+            days.forEach(d => d.classList.remove('active'));
+            day.classList.add('active');
+            
+            // Очищаем контейнер с событиями
+            scheduleEvents.innerHTML = '';
+            
+            // Получаем данные для выбранного дня
+            const dayData = scheduleData[day.getAttribute('data-day')];
+            
+            // Если есть события для этого дня, отображаем их
+            if (dayData && dayData.length > 0) {
+                dayData.forEach(event => {
+                    const eventElement = document.createElement('div');
+                    eventElement.className = 'event';
+                    
+                    let typeClass = '';
+                    let typeText = '';
+                    
+                    switch(event.type) {
+                        case 'game':
+                            typeClass = 'type-game';
+                            typeText = 'Игра';
+                            break;
+                        case 'chat':
+                            typeClass = 'type-chat';
+                            typeText = 'Общение';
+                            break;
+                        case 'collab':
+                            typeClass = 'type-collab';
+                            typeText = 'Коллаб';
+                            break;
+                    }
+                    
+                    eventElement.innerHTML = `
+                        <div class="event-time">${event.time}</div>
+                        <div class="event-game">
+                            <span>${event.game}</span>
+                            <span class="event-type ${typeClass}">${typeText}</span>
+                        </div>
+                        <button class="btn btn-secondary calendar-btn">Добавить в календарь</button>
+                    `;
+                    
+                    // Добавляем обработчик для кнопки календаря
+                    const calendarBtn = eventElement.querySelector('.calendar-btn');
+                    calendarBtn.addEventListener('click', function() {
+                        openCalendarModal(event);
+                    });
+                    
+                    scheduleEvents.appendChild(eventElement);
+                });
+            } else {
+                // Если событий нет, показываем сообщение
+                scheduleEvents.innerHTML = '<p style="text-align: center; padding: 2rem;">На этот день событий не запланировано</p>';
+            }
+        }
+        
+        // Функция для открытия модального окна календаря
+        function openCalendarModal(event) {
+            const calendarModal = document.getElementById('calendarModal');
+            calendarModal.style.display = 'flex';
+            
+            // Обработчики для кнопок модального окна
+            document.getElementById('confirmCalendarBtn').onclick = function() {
+                const selectedOption = document.querySelector('input[name="calendarOption"]:checked').value;
+                
+                if (selectedOption === 'sync') {
+                    // Здесь будет код для синхронизации с Google Календарем
+                    alert('Событие добавлено в ваш Google Календарь!');
+                } else {
+                    // Здесь будет код для добавления только одного события
+                    alert('Событие добавлено в календарь!');
+                }
+                
+                calendarModal.style.display = 'none';
+            };
+            
+            document.getElementById('cancelCalendarBtn').onclick = function() {
+                calendarModal.style.display = 'none';
+            };
+        }
+        
+        // Инициализация переключения дней
+        days.forEach(day => {
+            day.addEventListener('click', function() {
+                showSchedule(this);
+            });
+        });
+        
+        // Функция для обновления отображаемой недели
+        function updateWeekDisplay() {
+            const baseDate = new Date();
+            baseDate.setDate(baseDate.getDate() + currentWeekOffset * 7);
+            
+            const startOfWeek = new Date(baseDate);
+            startOfWeek.setDate(baseDate.getDate() - baseDate.getDay() + 1);
+            
+            const endOfWeek = new Date(startOfWeek);
+            endOfWeek.setDate(startOfWeek.getDate() + 6);
+            
+            const options = { day: 'numeric', month: 'long' };
+            const startString = startOfWeek.toLocaleDateString('ru-RU', options);
+            const endString = endOfWeek.toLocaleDateString('ru-RU', options);
+            
+            currentWeekElement.textContent = `${startString} - ${endString}`;
+        }
+        
+        // Инициализация кнопок переключения недель
+        prevWeekBtn.addEventListener('click', function() {
+            currentWeekOffset--;
+            updateWeekDisplay();
+        });
+        
+        nextWeekBtn.addEventListener('click', function() {
+            currentWeekOffset++;
+            updateWeekDisplay();
+        });
+        
+        // Показываем расписание для активного дня по умолчанию
+        const activeDay = document.querySelector('.day.active');
+        if (activeDay) {
+            showSchedule(activeDay);
+        }
+        
+        // Инициализация отображения недели
+        updateWeekDisplay();
+    }
+    
+    // Инициализация модальных окон
+    function initModals() {
+        // Модальное окно для донатов
+        const donateBtn = document.getElementById('donateBtn');
+        const donateModal = document.getElementById('donateModal');
+        const closeDonateModal = document.getElementById('closeDonateModal');
+        
+        donateBtn.addEventListener('click', function() {
+            donateModal.style.display = 'flex';
+        });
+        
+        closeDonateModal.addEventListener('click', function() {
+            donateModal.style.display = 'none';
+        });
+        
+        // Модальное окно для мерча
+        const merchBtn = document.getElementById('merchBtn');
+        const merchModal = document.getElementById('merchModal');
+        const closeMerchModal = document.getElementById('closeMerchModal');
+        const closeMerchBtn = document.getElementById('closeMerchBtn');
+        
+        merchBtn.addEventListener('click', function() {
+            merchModal.style.display = 'flex';
+        });
+        
+        closeMerchModal.addEventListener('click', function() {
+            merchModal.style.display = 'none';
+        });
+        
+        closeMerchBtn.addEventListener('click', function() {
+            merchModal.style.display = 'none';
+        });
+        
+        // Модальное окно для подписки
+        const subscribeBtn = document.getElementById('subscribeBtn');
+        const subscribeModal = document.getElementById('subscribeModal');
+        const closeSubscribeModal = document.getElementById('closeSubscribeModal');
+        
+        subscribeBtn.addEventListener('click', function() {
+            subscribeModal.style.display = 'flex';
+        });
+        
+        closeSubscribeModal.addEventListener('click', function() {
+            subscribeModal.style.display = 'none';
+        });
+        
+        // Модальное окно для календаря
+        const closeCalendarModal = document.getElementById('closeCalendarModal');
+        
+        closeCalendarModal.addEventListener('click', function() {
+            document.getElementById('calendarModal').style.display = 'none';
+        });
+        
+        // Модальное окно для документов
+        const docsModal = document.getElementById('docsModal');
+        const closeDocsModal = document.getElementById('closeDocsModal');
+        const docsTabs = document.querySelectorAll('.docs-tab');
+        const docsSections = document.querySelectorAll('.docs-section');
+        
+        // Инициализация вкладок документов
+        docsTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // Убираем активный класс у всех вкладок и секций
+                docsTabs.forEach(t => t.classList.remove('active'));
+                docsSections.forEach(s => s.classList.remove('active'));
+                
+                // Добавляем активный класс текущей вкладке и секции
+                this.classList.add('active');
+                document.getElementById(`${tabId}Section`).classList.add('active');
+            });
+        });
+        
+        closeDocsModal.addEventListener('click', function() {
+            docsModal.style.display = 'none';
+        });
+        
+        // Обработчики для ссылок на документы в футере
+        document.getElementById('privacyPolicyLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            openDocsModal('privacy');
+        });
+        
+        document.getElementById('termsOfUseLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            openDocsModal('terms');
+        });
+        
+        document.getElementById('faqLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            openDocsModal('faq');
+        });
+        
+        document.getElementById('chatRulesLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            openDocsModal('chat');
+        });
+        
+        // Функция для открытия модального окна документов
+        function openDocsModal(tab) {
+            docsModal.style.display = 'flex';
+            
+            // Убираем активный класс у всех вкладок и секций
+            docsTabs.forEach(t => t.classList.remove('active'));
+            docsSections.forEach(s => s.classList.remove('active'));
+            
+            // Добавляем активный класс выбранной вкладке и секции
+            document.querySelector(`.docs-tab[data-tab="${tab}"]`).classList.add('active');
+            document.getElementById(`${tab}Section`).classList.add('active');
+        }
+        
+        // Закрытие модальных окон при клике вне их области
+        window.addEventListener('click', function(event) {
+            if (event.target === donateModal) {
+                donateModal.style.display = 'none';
+            }
+            if (event.target === merchModal) {
+                merchModal.style.display = 'none';
+            }
+            if (event.target === subscribeModal) {
+                subscribeModal.style.display = 'none';
+            }
+            if (event.target === document.getElementById('calendarModal')) {
+                document.getElementById('calendarModal').style.display = 'none';
+            }
+            if (event.target === docsModal) {
+                docsModal.style.display = 'none';
+            }
+        });
+    }
+    
+    // Инициализация донатеров
+    function initDonators() {
+        const donatorsContainer = document.getElementById('donatorsContainer');
+        
+        donatorsData.forEach(donator => {
+            const donatorCard = document.createElement('div');
+            donatorCard.className = 'donator-card';
+            
+            donatorCard.innerHTML = `
+                <div class="donator-info">
+                    <div class="donator-avatar">${donator.avatar}</div>
+                    <div>
+                        <div class="donator-name">${donator.name}</div>
+                        <div class="donator-time">${donator.time}</div>
+                    </div>
+                </div>
+                <div class="donator-amount">${donator.amount} руб</div>
+            `;
+            
+            donatorsContainer.appendChild(donatorCard);
+        });
+    }
+    
+    // Имитация получения статуса стрима
+    function initStreamStatus() {
+        const streamStatus = document.getElementById('streamStatus');
+        const streamText = document.getElementById('streamText');
+        const sharkStatus = document.getElementById('sharkStatus');
+        const sharkGame = document.getElementById('sharkGame');
+        
+        // В реальном приложении здесь был бы запрос к API Twitch/Discord
+        // Для демонстрации используем случайный статус
+        const statuses = [
+            { online: true, game: 'Just Chatting' },
+            { online: true, game: 'Valorant' },
+            { online: false, game: null }
+        ];
+        
+        // Выбираем случайный статус для демонстрации
+        const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+        
+        if (randomStatus.online) {
+            streamText.textContent = `Сейчас в эфире: ${randomStatus.game}`;
+            sharkStatus.textContent = 'ONLINE';
+            sharkGame.textContent = randomStatus.game;
+            
+            // Добавляем анимацию пульсации для онлайн-статуса
+            streamStatus.style.animation = 'pulse 2s infinite';
+        } else {
+            streamText.textContent = 'Стрим офлайн';
+            sharkStatus.textContent = 'OFFLINE';
+            sharkGame.textContent = '---';
+            
+            // Убираем анимацию для офлайн-статуса
+            streamStatus.style.animation = 'none';
+            streamStatus.style.backgroundColor = 'rgba(128, 128, 128, 0.2)';
+            streamStatus.style.borderColor = 'rgba(128, 128, 128, 0.5)';
+            
+            const liveDot = streamStatus.querySelector('.live-dot');
+            if (liveDot) {
+                liveDot.style.backgroundColor = '#808080';
+                liveDot.style.animation = 'none';
+            }
+        }
+    }
+    
+    // Обработка формы обратной связи
+    function initContactForm() {
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // В реальном проекте здесь будет код для отправки формы
+            // Для демонстрации просто показываем сообщение
+            alert('Спасибо за ваше сообщение! Я свяжусь с вами в ближайшее время.');
+            this.reset();
+        });
+    }
+    
+    // Инициализация при загрузке страницы
+    window.addEventListener('DOMContentLoaded', function() {
+        createBubbles();
+        initMobileMenu();
+        initSmoothScroll();
+        initGallery();
+        initSchedule();
+        initModals();
+        initDonators();
+        initStreamStatus();
+        initContactForm();
+        
+        // Добавляем обработчик для логотипа (прокрутка наверх)
+        document.getElementById('logo').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+</body>
+</html>
